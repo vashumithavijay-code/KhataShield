@@ -4,57 +4,259 @@
 
 **Category:** FinTech / Financial Awareness / Loan Risk Analysis
 
-KhataShield is a full-stack MERN (MongoDB Atlas, Express.js, React.js, Node.js) financial awareness platform built to help small shopkeepers, daily-wage earners, and vulnerable borrowers understand the true cost of borrowing, uncover hidden fees, and identify potentially unfavorable loan terms before or after taking credit.
+**Live Application:** https://khata-shield.vercel.app  
+**GitHub Repository:** https://github.com/vashumithavijay-code/KhataShield  
+**Backend Health Check:** https://khata-shield-api.onrender.com/api/health
+
+KhataShield is a full-stack MERN (MongoDB Atlas, Express.js, React.js, Node.js) financial awareness platform designed to help small shopkeepers, daily-wage earners, and vulnerable borrowers understand the true cost of borrowing, uncover hidden charges, manage repayments, and identify potentially unfavorable loan terms.
 
 ---
 
 ## 1. Project Introduction
 
-Informal credit is often quoted using small daily installments or flat monthly interest percentages that conceal triple-digit effective annual rates. KhataShield gives borrowers a structured ledger to record loans, calculate true borrowing costs (including simple and compound interest, daily/weekly/monthly equivalents, and effective annual rates), and receive an explainable, rule-based risk score out of 100.
+Informal credit is often quoted using small daily installments or flat monthly interest percentages that conceal the actual cost of borrowing.
 
-> **Educational Disclaimer:** KhataShield provides rule-based financial awareness insights for educational and personal record-keeping purposes. Its risk scores are not legally certified credit ratings or formal lending assessments.
+KhataShield provides borrowers with a structured financial ledger to record loans, track repayments, calculate borrowing costs, and understand their financial position.
+
+The platform supports simple and compound interest calculations, installment-based interest estimation, daily/weekly/monthly repayment equivalents, and effective annual rate (EAR) calculations.
+
+It also provides an explainable, rule-based loan risk score out of 100 to help users identify potentially risky borrowing conditions.
+
+> **Educational Disclaimer:** KhataShield provides financial awareness insights for educational and personal record-keeping purposes. Its risk scores are not legally certified credit ratings, formal credit bureau scores, or professional lending assessments.
 
 ---
 
 ## 2. Problem Statement
 
-Many small shopkeepers and daily-wage workers borrow from informal lenders without clear visibility into:
-- The difference between a **nominal stated rate** (e.g., 5% per month) and the **effective annual rate (EAR)**.
-- Upfront deductions, file fees, and additional charges that inflate real borrowing cost.
-- Cash-flow strain caused by rigid daily or weekly collection schedules.
-- Risks arising from verbal-only or unclear repayment agreements.
+Many small shopkeepers and daily-wage workers borrow money from informal lenders without having clear visibility into:
 
-KhataShield turns complex loan math and hidden conditions into clear, actionable insights backed by real persistent records in MongoDB Atlas.
+- The difference between a nominal stated interest rate and the effective annual rate (EAR).
+- Hidden charges, upfront deductions, and additional fees.
+- Financial pressure caused by rigid daily or weekly repayment schedules.
+- The actual outstanding balance after partial repayments.
+- Risks arising from unclear or verbal repayment agreements.
+
+KhataShield addresses these challenges by converting loan information into understandable calculations, repayment records, financial insights, and risk indicators backed by persistent MongoDB Atlas storage.
 
 ---
 
 ## 3. Core Features
 
-- **Landing Page:** Explains the borrowing problem, three-step workflow, core capabilities, and illustrative risk example.
-- **User Authentication & Isolation:** Registration, login, logout, `bcryptjs` password hashing, JWT authentication middleware, and strict per-user data isolation.
-- **Overview Financial Dashboard:** Real-time MongoDB-backed KPIs (`Total Amount Borrowed`, `Outstanding Loan Balance`, `Total Interest`, `Active Loans`, `Financial Health Score`), 4 interactive Chart.js visualizations (`Loan Repayment Trends`, `Borrowed vs. Outstanding Amount`, `Loan Risk Distribution`, `Monthly Repayment Analysis`), high-risk alerts, upcoming repayment schedule estimates, and portfolio insights.
-- **Loan CRUD & Ledger History:** Add, view, edit, delete, search, filter (status, risk level, frequency), sort, and paginate loan records.
-- **Loan Interest Calculator:** Supports simple interest, compound interest, flat interest amounts, installment-inferred interest, daily/weekly/monthly equivalents, nominal vs. effective annual rate (EAR), and explicit calculation assumptions.
-- **Rule-Based Risk Assessment Engine:** Scores loans `0–100` across 5 transparent factors (`Low`, `Moderate`, `High`, `Critical`) with score breakdowns, warnings, reasons, and recommendations.
-- **Individual Loan Analysis:** Detailed breakdown charts, repayment equivalents, assumptions, and risk explanations per loan.
-- **Responsive Dark-Navy FinTech UI:** Collapsible sidebar navigation and responsive desktop, tablet, and mobile layouts.
+### 3.1 User Authentication and Security
+
+- User registration and login.
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected routes and user-specific data access.
+- Cross-user resource access prevention.
+
+### 3.2 Financial Dashboard
+
+- Total amount borrowed.
+- Outstanding loan balance.
+- Total interest.
+- Active loans.
+- Financial Health Score.
+- Interactive Chart.js visualizations.
+- Loan repayment trends.
+- Borrowed versus outstanding amount.
+- Loan risk distribution.
+- Monthly repayment analysis.
+- High-risk alerts and upcoming repayment information.
+
+### 3.3 Loan Management
+
+- Create, view, edit, and delete loan records.
+- Search and filter loans.
+- Filter by status, risk category, and repayment frequency.
+- Sort and paginate loan records.
+- Individual loan details and analysis.
+
+### 3.4 Loan Interest Calculator
+
+- Simple interest calculation.
+- Compound interest calculation.
+- Flat interest calculation.
+- Installment-inferred interest calculation.
+- Daily, weekly, and monthly repayment equivalents.
+- Nominal versus effective annual rate calculations.
+- Additional borrowing charges in borrowing-cost calculations.
+- Explicit calculation assumptions.
+
+### 3.5 Loan Risk Assessment
+
+- Explainable rule-based risk assessment.
+- Risk score from 0–100.
+- Four risk categories: Low, Moderate, High, and Critical.
+- Risk breakdown across five factors.
+- Warnings, explanations, and recommendations.
+
+### 3.6 Repayment Management
+
+- Record full and partial repayments.
+- Maintain repayment history.
+- Track paid amount and outstanding balance.
+- Calculate repayment progress.
+- Track payment date and payment method.
+- Optional transaction reference and notes.
+- Prevent duplicate transaction references.
+- Prevent overpayments.
+- Update loan completion status after full repayment.
+
+### 3.7 Financial Health and Debt-Free Planning
+
+- Financial Health Score.
+- Debt-to-Income (DTI) analysis.
+- Monthly income and expense profile.
+- Outstanding debt overview.
+- Financial recommendations.
+- Debt Avalanche and Debt Snowball strategies.
+- Estimated debt-free timelines.
+- Non-mutating debt payoff simulations.
+
+### 3.8 Analytics and Forecasting
+
+- Date-range-based analytics.
+- Borrowing trends.
+- Repayment trends.
+- Loan comparison.
+- Financial insights.
+- Deterministic repayment forecasts.
+- Comparison of current repayment plans against additional monthly payments.
+
+### 3.9 Notifications and Smart Alerts
+
+- In-app notifications.
+- Upcoming repayment alerts.
+- Overdue repayment alerts.
+- Notification priority and categories.
+- Read and unread notification management.
+- Notification preferences.
+- Duplicate notification prevention.
+- Scheduled background checks.
+
+### 3.10 PDF and Excel Reports
+
+- Individual loan statement PDF.
+- Repayment history PDF.
+- Financial health PDF.
+- Analytics PDF.
+- Complete financial report PDF.
+- Four-sheet Excel financial workbook.
+- Report history management.
+- Spreadsheet formula-injection protection.
+
+### 3.11 Responsive User Interface
+
+- Dark navy and teal FinTech design.
+- Responsive desktop, tablet, and mobile layouts.
+- Collapsible sidebar navigation.
+- Interactive charts and financial summaries.
+- Consistent interface components.
 
 ---
 
 ## 4. Technologies Used
 
-- **Frontend:** React 18, Vite, React Router DOM, Axios, Chart.js (`react-chartjs-2`), Lucide React, CSS3 Design Tokens, Vitest, React Testing Library
-- **Backend:** Node.js, Express.js, Mongoose, `bcryptjs`, `jsonwebtoken`, Helmet, CORS, `dotenv`, Jest, Supertest
-- **Database:** MongoDB Atlas
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite, React Router DOM |
+| UI and Styling | HTML5, CSS3, CSS Design Tokens, Lucide React |
+| API Communication | Axios |
+| Data Visualization | Chart.js, react-chartjs-2 |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| Authentication | JWT, bcryptjs |
+| Security | Helmet, CORS, express-rate-limit, input sanitization |
+| Scheduling | node-cron |
+| Reports | PDF and Excel generation libraries |
+| Backend Testing | Jest, Supertest |
+| Frontend Testing | Vitest, React Testing Library, jsdom |
+| Deployment | Vercel, Render, MongoDB Atlas |
+| AI Development Assistant | Code0 VS Code Extension |
 
 ---
 
-## 5. Architecture
+## 5. System Architecture
 
-KhataShield uses a decoupled client-server REST architecture:
-1. **React SPA (`client/`)** handles routing, JWT session context, form validation, and interactive Chart.js visualizations, communicating with the backend via Axios (`/api/*`).
-2. **Express REST API (`server/`)** separates HTTP routing (`routes/`), request validation (`validators/`), controllers (`controllers/`), financial & risk engines (`services/`), JWT/error middleware (`middleware/`), and Mongoose schemas (`models/`).
-3. **MongoDB Atlas** persists `User` and `Loan` documents with user-scoped queries (`{ user: req.user._id }`) and ownership checks (`403` on cross-user access).
+KhataShield follows a decoupled client-server REST API architecture.
+
+### Frontend – React
+
+The React single-page application handles:
+
+- User interface and navigation.
+- Authentication context and protected pages.
+- Form handling and validation.
+- Financial dashboards and charts.
+- API communication through Axios.
+- Displaying loan analysis, repayments, notifications, and reports.
+
+### Backend – Node.js and Express
+
+The backend handles:
+
+- REST API routing.
+- Authentication and authorization.
+- Request validation and sanitization.
+- Loan and repayment operations.
+- Financial calculations.
+- Risk assessment.
+- Analytics and forecasting.
+- Notification processing.
+- PDF and Excel report generation.
+
+### Database – MongoDB Atlas
+
+MongoDB Atlas stores application records using Mongoose models.
+
+User-specific records are associated with authenticated users. Protected operations use ownership checks to prevent users from accessing another user's financial information.
+
+### Application Flow
+
+```text
+                  USER
+                    |
+                    v
+             REACT FRONTEND
+                    |
+                    v
+             AXIOS API REQUEST
+                    |
+                    v
+             EXPRESS REST API
+                    |
+                    v
+               MIDDLEWARE
+                    |
+                    v
+                 ROUTES
+                    |
+                    v
+               VALIDATION
+                    |
+                    v
+              CONTROLLERS
+                    |
+                    v
+                SERVICES
+                    |
+                    v
+             MONGOOSE MODELS
+                    |
+                    v
+              MONGODB ATLAS
+                    |
+                    v
+             JSON API RESPONSE
+                    |
+                    v
+             REACT FRONTEND
+                    |
+                    v
+               USER INTERFACE
+```
 
 ---
 
@@ -62,6 +264,7 @@ KhataShield uses a decoupled client-server REST architecture:
 
 ```text
 KhataShield/
+│
 ├── client/
 │   ├── src/
 │   │   ├── assets/
@@ -77,10 +280,12 @@ KhataShield/
 │   │   ├── utils/
 │   │   ├── App.jsx
 │   │   └── main.jsx
+│   │
 │   ├── .env.example
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
+│
 ├── server/
 │   ├── config/
 │   ├── controllers/
@@ -97,35 +302,91 @@ KhataShield/
 │   ├── jest.config.js
 │   ├── package.json
 │   └── server.js
+│
 ├── screenshots/
+│   ├── 01-landing-page.png
+│   ├── 02-dashboard.png
+│   ├── 03-loan-analysis.png
+│   └── 04-repayments.png
+│
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## 7. MongoDB Configuration
+## 7. Database Configuration
 
-1. Create a free MongoDB Atlas cluster and database user.
-2. Allow your development IP (or `0.0.0.0/0` for testing) under **Network Access**.
-3. Copy your SRV connection string (`mongodb+srv://...`) into `server/.env` as `MONGODB_URI`.
-4. Verify connectivity safely (without printing any secrets) using:
-   ```powershell
-   cd server
-   node scripts/verifyDb.js
-   ```
+KhataShield uses MongoDB Atlas as its cloud database.
+
+### Main Database Models
+
+| Model | Purpose |
+|---|---|
+| User | Stores user account and financial profile information |
+| Loan | Stores individual loan records and borrowing details |
+| Repayment | Stores full and partial repayment transactions |
+| Notification | Stores user-specific notifications and preferences |
+| ReportHistory | Stores report generation metadata |
+
+### Database Relationships
+
+- A user can have multiple loan records.
+- A loan can have multiple repayment records.
+- Repayment records are associated with the relevant user and loan.
+- Notifications belong to individual users.
+- Report history is maintained separately for each user.
+
+### MongoDB Setup
+
+1. Create a MongoDB Atlas account.
+2. Create a cluster and database user.
+3. Configure Network Access for your development environment.
+4. Copy the MongoDB connection string.
+5. Add it to `server/.env` as `MONGODB_URI`.
+
+Example connection string:
+
+```env
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/khatashield
+```
+
+Never publish your actual database credentials.
 
 ---
 
 ## 8. Installation Instructions
 
-```powershell
-# 1. Install backend dependencies
+### Prerequisites
+
+Install the following:
+
+- Node.js and npm.
+- MongoDB Atlas account.
+- Git.
+- Visual Studio Code or another code editor.
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/vashumithavijay-code/KhataShield.git
+
+cd KhataShield
+```
+
+### Install Backend Dependencies
+
+```bash
 cd server
 npm install
+```
 
-# 2. Install frontend dependencies
-cd ../client
+### Install Frontend Dependencies
+
+Open another terminal in the project root:
+
+```bash
+cd client
 npm install
 ```
 
@@ -133,216 +394,1550 @@ npm install
 
 ## 9. Environment Variables
 
-Create `server/.env` from `server/.env.example` (never commit `.env` to Git):
+Create a `.env` file inside the `server/` directory using `server/.env.example` as a reference.
+
+### Backend Environment Variables
 
 | Variable | Description | Example |
-| :--- | :--- | :--- |
-| `PORT` | Express server port | `5000` |
-| `NODE_ENV` | Runtime environment (`development` / `production`) | `development` |
-| `MONGODB_URI` | MongoDB Atlas connection string | `mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/khatashield` |
-| `JWT_SECRET` | Secret key for signing JWT tokens (32+ chars in production) | `<long-random-secret>` |
-| `JWT_EXPIRES_IN` | JWT expiration window | `7d` |
-| `CLIENT_URL` | Allowed CORS frontend origin(s), comma-separated | `http://localhost:5173` |
-| `AUTH_RATE_LIMIT_WINDOW_MS` | Auth rate-limiter window in milliseconds | `900000` |
-| `AUTH_RATE_LIMIT_MAX` | Max login/register requests per window | `20` |
-| `NOTIFICATION_CRON` | Cron schedule for reminder/overdue checks | `*/30 * * * *` |
-| `NOTIFICATION_TZ` | IANA timezone for scheduled checks | `Asia/Kolkata` |
-| `LOG_REQUESTS` | Enable safe HTTP access logs (`true`/`false`) | `true` |
+|---|---|---|
+| PORT | Express server port | 5000 |
+| NODE_ENV | Application environment | development |
+| MONGODB_URI | MongoDB Atlas connection string | Your MongoDB URI |
+| JWT_SECRET | Secret used to sign JWT tokens | Long random secret |
+| JWT_EXPIRES_IN | JWT expiration duration | 7d |
+| CLIENT_URL | Allowed frontend origin | http://localhost:5173 |
+| AUTH_RATE_LIMIT_WINDOW_MS | Authentication rate-limit window | 900000 |
+| AUTH_RATE_LIMIT_MAX | Maximum authentication requests | 20 |
+| NOTIFICATION_CRON | Notification scheduler interval | */30 * * * * |
+| NOTIFICATION_TZ | Notification timezone | Asia/Kolkata |
+| LOG_REQUESTS | Enable safe request logging | true |
 
-### Production Deployment Checklist
+Example:
+
+```env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+AUTH_RATE_LIMIT_WINDOW_MS=900000
+AUTH_RATE_LIMIT_MAX=20
+NOTIFICATION_CRON=*/30 * * * *
+NOTIFICATION_TZ=Asia/Kolkata
+LOG_REQUESTS=true
+```
+
+### Frontend Environment Variables
+
+Create `client/.env` from `client/.env.example` if required.
+
+```env
+VITE_API_BASE_URL=http://localhost:5000/api
+```
+
+### Production Configuration
+
+For deployment:
+
 - Set `NODE_ENV=production`.
-- Use a cryptographically random `JWT_SECRET` of at least 32 characters (validated at startup by `server/config/env.js`).
-- Set `CLIENT_URL` to your exact HTTPS frontend origin (never `*`).
-- Ensure `.env` files are excluded from Git (already configured in `.gitignore`).
-- Serve both frontend and backend over HTTPS with MongoDB Atlas network access restricted appropriately.
+- Use a strong, randomly generated JWT secret.
+- Configure the exact HTTPS frontend origin in `CLIENT_URL`.
+- Keep `.env` files out of Git.
+- Use HTTPS for frontend and backend communication.
+- Restrict MongoDB Atlas network access appropriately.
 
-Optional frontend environment file (`client/.env` from `client/.env.example`):
-
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `VITE_API_BASE_URL` | Backend API base URL | `http://localhost:5000/api` |
+**Important:** Never upload `.env` files, passwords, JWT secrets, or database credentials to GitHub.
 
 ---
 
-## 10. How to Run the Backend
+## 10. Running the Backend
 
-```powershell
+Open a terminal in the project directory.
+
+```bash
 cd server
 npm run dev
 ```
-The API starts on `http://localhost:5000` (health check: `GET /api/health`).
+
+The backend runs locally at:
+
+```text
+http://localhost:5000
+```
+
+Health check:
+
+```text
+GET http://localhost:5000/api/health
+```
 
 ---
 
-## 11. How to Run the Frontend
+## 11. Running the Frontend
 
-```powershell
+Open another terminal.
+
+```bash
 cd client
 npm run dev
 ```
-The Vite development server starts on `http://localhost:5173` and proxies `/api` requests to `http://localhost:5000`.
+
+The frontend runs locally at:
+
+```text
+http://localhost:5173
+```
+
+During local development, Vite proxies `/api` requests to the backend.
 
 ---
 
-## 12. Security Architecture & API Authentication
+## 12. Security Architecture
 
-### Security Features Implemented
-- **Password Hashing:** `bcryptjs` with per-user salt (`password` excluded from default Mongoose queries via `select: false`).
-- **JWT Authentication (`HS256`):** Tokens signed and verified explicitly with `algorithms: ['HS256']`, ObjectId payload validation, and expiry enforcement.
-- **Brute-Force Protection:** Fixed-window rate limiting (`429 Too Many Requests` + `RateLimit-*` headers) on `POST /api/auth/register` and `POST /api/auth/login`.
-- **HTTP & CORS Hardening:** `helmet` security headers, `x-powered-by` disabled, explicit `CLIENT_URL` origin allowlist, and `256kb` JSON/urlencoded body limits.
-- **NoSQL Injection & XSS/Formula Neutralization:** `sanitizeInputs` recursively strips `$` operators, dotted keys, and prototype-pollution keys (`__proto__`, `constructor`, `prototype`); Excel exports escape formula prefixes (`=`, `+`, `-`, `@`).
-- **Strict Data Isolation:** All loan, repayment, analysis, financial health, analytics, notification, and report endpoints enforce `protect` JWT middleware and verify document ownership (`403` on cross-user access).
-- **Safe Logging & Error Handling:** Request logs omit bodies, tokens, and financial amounts; production error responses hide stack traces and internal `500` details.
+KhataShield implements several application security measures.
 
-### API Authentication Requirements
-Every endpoint outside `/api/health`, `/api/auth/register`, `/api/auth/login`, and `/api/auth/logout` requires:
-```text
-Authorization: Bearer <your_jwt_token>
-```
+### Password Security
+
+- Passwords are hashed using bcryptjs.
+- Password fields are excluded from default Mongoose query results.
+- Passwords are not returned in normal user profile responses.
+
+### JWT Authentication
+
+- JWT-based authentication.
+- Explicit HS256 algorithm verification.
+- Token expiration enforcement.
+- ObjectId validation for authenticated user identity.
+- Protected API routes.
+
+### Authorization and Data Isolation
+
+- User-specific database queries.
+- Ownership checks before accessing protected resources.
+- Cross-user access attempts are rejected.
+- Protected loan, repayment, notification, and report operations.
+
+### Input Validation and Sanitization
+
+- Request validation.
+- MongoDB operator sanitization.
+- Protection against prototype-pollution keys.
+- Validation of repayment amounts and financial profile inputs.
+- Spreadsheet formula-injection protection.
+
+### HTTP Security
+
+- Helmet security headers.
+- `x-powered-by` disabled.
+- Explicit CORS origin allowlist.
+- Authentication rate limiting.
+- JSON and URL-encoded request body limits.
+
+### Error Handling
+
+- Centralized error handling.
+- Safe production error responses.
+- No internal stack traces in normal production error responses.
+- Safe request logging without logging sensitive request bodies or tokens.
+
+### Known Security Considerations
+
+- JWT authentication is stateless; logout does not provide server-side token revocation.
+- Access tokens stored in browser localStorage require careful protection against cross-site scripting.
+- Authentication rate limiting is applied to login and registration endpoints; broader API rate limiting could be considered as a future improvement.
+
+---
 
 ## 13. API Documentation
 
-### Authentication (`/api/auth`)
-- `POST /api/auth/register` — Register a user (`name`, `email`, `password`, optional `businessOrOccupation`). Returns `201` + JWT.
-- `POST /api/auth/login` — Authenticate with `email` & `password`. Returns `200` + JWT.
-- `GET /api/auth/me` *(Protected)* — Returns the logged-in user's profile.
-- `POST /api/auth/logout` — Stateless logout acknowledgement.
+Protected endpoints require the following authorization header:
 
-### Loans (`/api/loans`, all Protected via `Authorization: Bearer <token>`)
-- `POST /api/loans` — Create a new loan record with live calculation & risk assessment.
-- `GET /api/loans` — List authenticated user's loans (`search`, `status`, `riskCategory`, `frequency`, `method`, `sortBy`, `order`, `page`, `limit`).
-- `GET /api/loans/:id` — Retrieve a single owned loan (`403` if owned by another user).
-- `PUT /api/loans/:id` — Update an owned loan and recalculate metrics.
-- `DELETE /api/loans/:id` — Delete an owned loan.
+```http
+Authorization: Bearer <your_jwt_token>
+```
 
-### Analysis (`/api/analysis`, all Protected)
-- `GET /api/analysis/dashboard` — Aggregated real MongoDB summary metrics, risk/status distributions, repayment totals, and recent loans.
-- `GET /api/analysis/loan/:id` — Full cost breakdown, assumptions, risk assessment, repayment progress summary, and installment schedule for a single owned loan.
-- `POST /api/analysis/calculate` — Preview loan calculation and risk score without persisting to MongoDB.
+### 13.1 Authentication API
 
-### Repayments (`/api/loans/:loanId/repayments` & `/api/repayments`, all Protected)
-- `POST /api/loans/:loanId/repayments` — Record a full or partial repayment (`amount`, `paymentDate`, `paymentMethod`, optional `transactionReference`, `notes`) with overpayment and concurrency protection.
-- `GET /api/loans/:loanId/repayments` — Retrieve a loan's repayment history, outstanding balance breakdown, and installment schedule.
-- `GET /api/repayments` — Retrieve portfolio repayment overview, monthly payment trends, paid vs. outstanding breakdown, and filterable payment history.
-- `DELETE /api/repayments/:id` — Delete a repayment record and atomically recalculate the loan's remaining balance and status.
+Base route: `/api/auth`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/register` | Register a new user |
+| POST | `/login` | Authenticate a user |
+| GET | `/me` | Retrieve authenticated user profile |
+| POST | `/logout` | Logout acknowledgement |
+
+### 13.2 Loan Management API
+
+Base route: `/api/loans`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/` | Create a loan |
+| GET | `/` | Retrieve user's loans |
+| GET | `/:id` | Retrieve an individual loan |
+| PUT | `/:id` | Update a loan |
+| DELETE | `/:id` | Delete a loan |
+
+Supported listing parameters include search, status, risk category, repayment frequency, sorting, page, and limit.
+
+### 13.3 Loan Analysis API
+
+Base route: `/api/analysis`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/dashboard` | Retrieve dashboard analytics |
+| GET | `/loan/:id` | Retrieve individual loan analysis |
+| POST | `/calculate` | Preview loan calculations |
+
+### 13.4 Repayment API
+
+Base routes: `/api/loans/:loanId/repayments` and `/api/repayments`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/loans/:loanId/repayments` | Record a repayment |
+| GET | `/api/loans/:loanId/repayments` | Retrieve loan repayment history |
+| GET | `/api/repayments` | Retrieve repayment overview |
+| DELETE | `/api/repayments/:id` | Delete a repayment record |
+
+### 13.5 Financial Health API
+
+Base route: `/api/financial-health`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/overview` | Financial overview |
+| GET | `/score` | Financial Health Score |
+| PUT | `/profile` | Update financial profile |
+| GET | `/recommendations` | Retrieve financial recommendations |
+| POST | `/debt-plan` | Simulate debt payoff strategies |
+
+### 13.6 Analytics API
+
+Base route: `/api/analytics`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/overview` | Analytics summary |
+| GET | `/borrowing-trends` | Borrowing trends |
+| GET | `/repayment-trends` | Repayment trends |
+| GET | `/loan-comparison` | Compare loans |
+| GET | `/forecast` | Financial forecast |
+| GET | `/insights` | Portfolio insights |
+
+Supported date ranges include `30d`, `3m`, `6m`, `12m`, and `all`, depending on the endpoint.
+
+### 13.7 Notifications API
+
+Base route: `/api/notifications`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Retrieve notifications |
+| GET | `/unread-count` | Retrieve unread count |
+| POST | `/sync` | Synchronize notification candidates |
+| PATCH | `/:id/read` | Mark a notification as read |
+| PATCH | `/read-all` | Mark all notifications as read |
+| DELETE | `/:id` | Delete a notification |
+| DELETE | `/read` | Clear read notifications |
+| GET | `/preferences` | Retrieve notification preferences |
+| PUT | `/preferences` | Update notification preferences |
+
+### 13.8 PDF and Excel Reports API
+
+Base route: `/api/reports`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/loans/:loanId/pdf` | Individual loan statement |
+| GET | `/repayments/pdf` | Repayment history PDF |
+| GET | `/financial-health/pdf` | Financial health report |
+| GET | `/analytics/pdf` | Analytics report |
+| GET | `/complete/pdf` | Complete financial PDF |
+| GET | `/complete/excel` | Complete Excel workbook |
+| GET | `/history` | Retrieve report history |
+| DELETE | `/history/:id` | Delete report history entry |
 
 ---
 
-### Financial Health & Debt-Free Planner (`/api/financial-health`, all Protected)
-- `GET /api/financial-health/overview` — Returns Debt Overview, DTI Analysis, explainable Financial Health Score (`0–100`), recommendations, and baseline Debt-Free projection.
-- `GET /api/financial-health/score` — Returns Financial Health Score and Debt-to-Income analysis.
-- `PUT /api/financial-health/profile` — Validates and saves `monthlyIncome`, `monthlyExpenses`, `savingsGoal`, and `extraDebtBudget`.
-- `GET /api/financial-health/recommendations` — Returns data-grounded financial recommendations.
-- `POST /api/financial-health/debt-plan` — Simulates Debt Avalanche vs. Debt Snowball payoff timelines without mutating MongoDB loan records.
+## 14. Screenshots
 
-### Analytics & Loan Intelligence (`/api/analytics`, all Protected)
-- `GET /api/analytics/overview?range=all` — Range-filtered summary metrics (`30d`, `3m`, `6m`, `12m`, `all`) and 6 chart datasets.
-- `GET /api/analytics/borrowing-trends?range=all` — Chronological monthly borrowing volume.
-- `GET /api/analytics/repayment-trends?range=all` — Chronological monthly recorded repayment totals.
-- `GET /api/analytics/loan-comparison?range=all` — Loan-by-loan normalized comparison and intelligence highlights.
-- `GET /api/analytics/forecast?extraMonthlyBudget=1000` — Non-mutating deterministic forecast comparing current path vs. extra monthly payments.
-- `GET /api/analytics/insights` — Rule-based portfolio insights grounded in actual MongoDB records.
+### 1. Landing Page
 
-### Notifications & Smart Alerts (`/api/notifications`, all Protected)
-- `GET /api/notifications` — List user notifications (`filter=all|unread|read`, `category`, `priority`, `page`, `limit`).
-- `GET /api/notifications/unread-count` — Get unread notification count for the header bell.
-- `POST /api/notifications/sync` — Evaluate schedules, overdue installments, and health changes on demand.
-- `PATCH /api/notifications/:id/read` — Mark a single notification as read.
-- `PATCH /api/notifications/read-all` — Mark all unread notifications as read.
-- `DELETE /api/notifications/:id` — Delete a single notification.
-- `DELETE /api/notifications/read` — Clear all read notifications.
-- `GET /api/notifications/preferences` & `PUT /api/notifications/preferences` — Read and update notification category toggles.
+![KhataShield Landing Page](screenshots/01-landing-page.png)
 
-#### Scheduled Notifications & Downtime Behavior
-- On server startup (`server.js`), `startNotificationScheduler()` runs a catch-up sweep and schedules periodic checks using `node-cron` (default `*/30 * * * *`, configurable via `NOTIFICATION_CRON` and `NOTIFICATION_TZ`).
-- **When the backend is stopped:** Background cron sweeps pause while the Node process is offline—no notifications are sent or created during downtime. Once the server restarts, the startup catch-up sweep (plus `POST /api/notifications/sync` via "Check Alerts") evaluates current schedules and generates any newly due or overdue alerts without creating duplicates (`dedupeKey` unique index).
+### 2. Financial Dashboard
 
-### PDF & Excel Financial Reports (`/api/reports`, all Protected)
-- `GET /api/reports/loans/:loanId/pdf` — Download an individual Loan Statement PDF with schedule & payment history.
-- `GET /api/reports/repayments/pdf?range=all&loanId=` — Download a paginated Repayment History PDF.
-- `GET /api/reports/financial-health/pdf` — Download a Financial Health Report PDF with score, DTI, debt-free estimate, and disclaimer.
-- `GET /api/reports/analytics/pdf?range=all` — Download an Analytics Report PDF with native vector charts, comparisons, and insights.
-- `GET /api/reports/complete/pdf?range=all` — Download a Complete Financial Report PDF.
-- `GET /api/reports/complete/excel?range=all` — Download a formatted 4-sheet `.xlsx` workbook (`Loan Summary`, `Repayment History`, `Installment Schedule`, `Financial Overview`) with formula-injection protection.
-- `GET /api/reports/history` & `DELETE /api/reports/history/:id` — Manage lightweight report generation metadata.
+![KhataShield Financial Dashboard](screenshots/02-dashboard.png)
 
-## 13. Screenshots
+### 3. Loan Analysis
 
-Place captured screenshots inside the `screenshots/` directory and update links below before final submission:
+![KhataShield Loan Analysis](screenshots/03-loan-analysis.png)
 
-- `screenshots/01-landing-page.png` — Landing Page
-- `screenshots/02-dashboard.png` — Financial Overview Dashboard
-- `screenshots/03-loan-analysis.png` — Individual Loan Analysis & Risk Breakdown
-- `screenshots/04-calculator.png` — Interest & Risk Calculator
+### 4. Repayment Management
+
+![KhataShield Repayment Management](screenshots/04-repayments.png)
 
 ---
 
-## 15. Testing & Security Audit Instructions
+## 15. Testing and Quality Assurance
 
-### Backend Tests (Jest + Supertest, including Security Suite)
-```powershell
+KhataShield has backend and frontend automated test suites.
+
+### 15.1 Backend Testing
+
+**Frameworks:** Jest and Supertest
+
+**Test directory:** `server/tests/`
+
+The backend contains nine test files covering authentication, loan management, repayments, analytics, financial calculations, financial health, notifications, reports, and security.
+
+| Test File | Main Coverage |
+|---|---|
+| `auth.test.js` | Registration, login, JWT authentication, duplicate email, password validation |
+| `loans.test.js` | Loan CRUD, search, pagination, analysis endpoints, user isolation |
+| `repayments.test.js` | Repayment calculations, partial/full payments, overpayment, duplicate references |
+| `analytics.test.js` | Analytics calculations, trends, forecasts, insights |
+| `calculatorAndRisk.test.js` | Interest calculations, EAR, risk scoring and recommendations |
+| `financialHealth.test.js` | DTI, financial health scoring, avalanche and snowball planning |
+| `notifications.test.js` | Notification generation, preferences, read/unread operations, duplicate prevention |
+| `reports.test.js` | PDF and Excel generation, formula-injection protection, report history |
+| `security.test.js` | JWT rejection, NoSQL injection, rate limiting, Helmet headers, safe errors |
+
+**Backend test results:**
+
+- 9 test suites passed.
+- 76 tests passed.
+
+Run backend tests:
+
+```bash
 cd server
 npm test
 ```
-Includes dedicated security tests in `server/tests/security.test.js` covering missing/invalid/expired JWTs, cross-user `403` isolation across loans/repayments/notifications/reports, NoSQL operator injection prevention, rate limiting (`429`), and safe error responses.
 
-### Dependency Audit (Non-Destructive)
-```powershell
-cd server
-npm audit --omit=dev
+**Database note:** The backend tests connect to MongoDB Atlas using the configured environment variables. A dedicated test database is recommended to prevent test data from mixing with real application data.
 
-cd ../client
-npm audit --omit=dev
-```
-*(Avoid `npm audit fix --force` so major breaking upgrades are not applied blindly.)*
-Covers health check, registration, duplicate email rejection, login, JWT protection, Loan CRUD, cross-user `403` isolation, dashboard/loan analysis APIs, interest calculator math, and risk assessment rules.
+### 15.2 Frontend Testing
 
-### Frontend Tests (Vitest) & Production Build Check
-```powershell
+**Frameworks:** Vitest, React Testing Library, and jsdom
+
+**Test directory:** `client/src/tests/`
+
+| Test File | Main Coverage |
+|---|---|
+| `formatters.test.js` | Currency, percentage, frequency, and risk formatting |
+| `dashboardInsights.test.js` | Dashboard calculations, outstanding balance, alerts, and insights |
+| `analytics.test.jsx` | Analytics rendering, chart data, filters, and error states |
+| `repayments.test.jsx` | Repayment form validation and partial payment submission |
+| `reports.test.jsx` | Report page, PDF/Excel downloads, and error states |
+| `financialHealth.test.jsx` | Financial health page, validation, and debt payoff strategies |
+| `notifications.test.jsx` | Notification bell, unread count, preferences, and notification actions |
+
+**Frontend test results:**
+
+- 7 test files passed.
+- 16 tests passed.
+
+Run frontend tests:
+
+```bash
 cd client
 npm test
+```
+
+### 15.3 Production Build
+
+The frontend production build was successfully verified.
+
+Run:
+
+```bash
+cd client
 npm run build
 ```
 
+Vite generates the production frontend files in the `client/dist/` directory.
+
+The backend uses Node.js directly and does not require a separate compilation step.
+
+### 15.4 Dependency Security Audit
+
+Dependency audit command:
+
+```bash
+cd server
+npm audit --omit=dev
+```
+
+The production dependency audit identified five moderate vulnerabilities in a legacy `glob` dependency chain associated with ExcelJS/archiver-utils.
+
+No high or critical production dependency findings were identified in that audit.
+
+These findings should be reviewed when updating the affected dependencies. Avoid applying force-based upgrades without checking compatibility.
+
 ---
 
-## 15. Known Limitations
+## 16. Known Limitations
 
-- Sidebar module **Settings** (`Soon`) remains a prepared preview route.
-- Notifications are in-app only (no external SMS/email provider integration).
-- Installment schedules allocate actual recorded repayments chronologically (FIFO) against equal scheduled installments; custom irregular step-up schedules are not yet supported.
-- Financial Health Score and loan risk scoring are educational awareness indicators based on deterministic rules and user-reported income, not formal credit bureau ratings.
-
----
-
-## 16. Future Enhancements
-
-- Installment payment ledger with partial-payment and receipt uploads.
-- Multi-loan debt payoff planner (avalanche vs. snowball strategies).
-- Exportable PDF/CSV borrowing cost & risk reports.
-- Configurable due-date alerts and multi-language regional support (Hindi, Tamil, Telugu, Marathi, etc.).
+- The Settings sidebar module is currently a prepared preview route.
+- Notifications are in-app only; external SMS and email provider integrations are not implemented.
+- Installment schedules allocate recorded repayments chronologically (FIFO).
+- Custom irregular step-up repayment schedules are not currently supported.
+- Financial Health and loan risk scores are educational indicators based on deterministic rules and user-provided financial information.
+- JWT logout is stateless and does not provide server-side token revocation.
+- Automated concurrency and token-expiration edge-case testing can be expanded.
+- Backend tests currently depend on MongoDB Atlas connectivity rather than an isolated in-memory database.
 
 ---
 
-## Code0 AI Development Experience (Template)
+## 17. Future Enhancements
 
-> *Complete the entries below with your actual Code0-assisted development activities before final submission.*
+Potential improvements include:
 
-### Activity 1: `[Insert Development Task]`
-- **Development Task:** _Describe the specific module, bug fix, or feature you worked on._
-- **How Code0 Assisted:** _Explain how you used Code0 (e.g., architecture review, code generation, debugging, refactoring)._
-- **What I Independently Verified:** _List the files inspected, tests run, or manual checks performed to validate correctness._
-- **Final Outcome:** _Summarize the verified result._
+- SMS, email, and WhatsApp repayment reminders.
+- Regional language support, including Tamil, Hindi, Telugu, and Marathi.
+- Loan document and repayment receipt uploads.
+- Custom repayment schedules for irregular income.
+- Enhanced account session management and token revocation.
+- More comprehensive concurrency and performance testing.
+- Dedicated test database configuration.
+- Automated CI/CD testing and deployment workflows.
+- Additional accessibility and usability improvements.
 
-### Activity 2: `[Insert Development Task]`
-- **Development Task:** _Describe the task._
-- **How Code0 Assisted:** _Explain Code0's assistance._
-- **What I Independently Verified:** _List independent verification steps._
-- **Final Outcome:** _Summarize the outcome._
+---
 
-### Activity 3: `[Insert Development Task]`
-- **Development Task:** _Describe the task._
-- **How Code0 Assisted:** _Explain Code0's assistance._
-- **What I Independently Verified:** _List independent verification steps._
-- **Final Outcome:** _Summarize the outcome._
+## 18. Code0 AI Development Experience
+
+Code0 was used through the Visual Studio Code extension as an AI-assisted code review and project analysis tool.
+
+After completing the core KhataShield implementation, I used Code0 to review the existing codebase, understand the architecture, examine backend and database implementation, assess security practices, and evaluate automated testing.
+
+The five activities below were conducted as read-only reviews. Code0 was used to explain and inspect existing implementation rather than to claim that it generated the project's features.
+
+### Activity 1: MERN Architecture Analysis
+
+**Development Task:**  
+Understand the overall architecture and communication flow of the completed KhataShield MERN application.
+
+**How Code0 Assisted:**
+
+- Reviewed the React frontend and Express backend structure.
+- Explained the communication between React, Axios, Express, and MongoDB Atlas.
+- Identified the responsibilities of routes, controllers, middleware, services, and models.
+- Explained JWT authentication and user-specific data relationships.
+
+**What I Independently Verified:**
+
+- Inspected the project folder structure in Visual Studio Code.
+- Reviewed the frontend and backend configuration files.
+- Compared the architectural explanation with the actual project implementation.
+
+**Final Outcome:**  
+Developed a clearer understanding of the application's MERN architecture, request flow, and module responsibilities.
+
+### Activity 2: Backend API Review
+
+**Development Task:**  
+Review the existing backend API implementation and understand its request-handling process.
+
+**How Code0 Assisted:**
+
+- Analysed backend routes, controllers, middleware, and models.
+- Explained authentication and authorization middleware.
+- Reviewed loan CRUD and repayment API workflows.
+- Identified potential improvements in validation, error handling, and API organization.
+
+**What I Independently Verified:**
+
+- Inspected the actual backend source files.
+- Reviewed route and controller responsibilities.
+- Compared Code0's observations with the existing API implementation and test coverage.
+
+**Final Outcome:**  
+Improved my understanding of REST API design, middleware execution, protected routes, and backend request handling.
+
+### Activity 3: MongoDB Database Review
+
+**Development Task:**  
+Understand the database schema, model relationships, and data management approach.
+
+**How Code0 Assisted:**
+
+- Reviewed the User, Loan, Repayment, Notification, and ReportHistory models.
+- Explained schema validation, references, and timestamps.
+- Analysed user-specific data ownership.
+- Identified potential database performance and consistency improvements.
+
+**What I Independently Verified:**
+
+- Inspected the existing Mongoose model files.
+- Checked model references and validation rules.
+- Compared the database relationships with the application's actual features.
+
+**Final Outcome:**  
+Gained a better understanding of MongoDB document relationships, schema design, and user-specific data management.
+
+### Activity 4: Security Review
+
+**Development Task:**  
+Evaluate the application's existing authentication, authorization, input validation, and security practices.
+
+**How Code0 Assisted:**
+
+- Reviewed JWT verification and password hashing.
+- Examined ownership checks and user data isolation.
+- Analysed input sanitization and NoSQL injection protection.
+- Reviewed CORS, Helmet, rate limiting, environment configuration, and error handling.
+- Identified security considerations and potential improvements.
+
+**What I Independently Verified:**
+
+- Inspected authentication and security-related source files.
+- Reviewed the existing security test implementation.
+- Compared identified issues with the application's configured security measures.
+
+**Final Outcome:**  
+Developed a better understanding of practical web application security, common risks, and areas requiring further improvement.
+
+### Activity 5: Testing and Quality Review
+
+**Development Task:**  
+Evaluate the automated backend and frontend testing implementation and identify missing test scenarios.
+
+**How Code0 Assisted:**
+
+- Analysed the Jest and Supertest backend test suite.
+- Reviewed the Vitest and React Testing Library frontend test suite.
+- Identified authentication, authorization, loan CRUD, repayment, validation, and security coverage.
+- Suggested additional tests for concurrency, token expiration, and error-handling edge cases.
+- Reviewed production build and test execution instructions.
+
+**What I Independently Verified:**
+
+- Reviewed the actual test files and test names.
+- Checked the existing backend and frontend test results.
+- Verified the frontend production build.
+- Distinguished existing test coverage from Code0's suggested additional scenarios.
+
+**Final Outcome:**  
+Confirmed the breadth of existing automated test coverage and identified opportunities to improve application reliability and testing quality.
+
+### Overall Code0 Experience
+
+Using Code0 helped me understand my existing implementation more deeply, review different application layers, identify potential improvements, and interpret automated testing results.
+
+The activities improved my ability to analyse a full-stack application, verify implementation details independently, and use AI-assisted development tools responsibly.
+
+---
+
+## 19. Deployment Information
+
+KhataShield is deployed using the following services:
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+
+### Live Links
+
+**Live Application:**  
+https://khata-shield.vercel.app
+
+**GitHub Repository:**  
+https://github.com/vashumithavijay-code/KhataShield
+
+**Backend Health Check:**  
+https://khata-shield-api.onrender.com/api/health
+
+---
+
+## 20. Conclusion
+
+KhataShield demonstrates how full-stack web development can be applied to a real-world financial awareness problem.
+
+By combining loan calculations, explainable risk assessment, repayment tracking, financial health analysis, notifications, and downloadable reports, the application provides users with a structured way to understand and manage borrowing information.
+
+Developing this project helped me gain practical experience with the MERN stack, REST API development, MongoDB database management, authentication, application security, automated testing, deployment, and AI-assisted code review.
+
+---
+
+**Developed as a FinTech financial awareness project.**
+
+*KhataShield – Know Your Loan Before It Owns You.*# KhataShield
+
+**Tagline:** *Know Your Loan Before It Owns You.*
+
+**Category:** FinTech / Financial Awareness / Loan Risk Analysis
+
+**Live Application:** https://khata-shield.vercel.app  
+**GitHub Repository:** https://github.com/vashumithavijay-code/KhataShield  
+**Backend Health Check:** https://khata-shield-api.onrender.com/api/health
+
+KhataShield is a full-stack MERN (MongoDB Atlas, Express.js, React.js, Node.js) financial awareness platform designed to help small shopkeepers, daily-wage earners, and vulnerable borrowers understand the true cost of borrowing, uncover hidden charges, manage repayments, and identify potentially unfavorable loan terms.
+
+---
+
+## 1. Project Introduction
+
+Informal credit is often quoted using small daily installments or flat monthly interest percentages that conceal the actual cost of borrowing.
+
+KhataShield provides borrowers with a structured financial ledger to record loans, track repayments, calculate borrowing costs, and understand their financial position.
+
+The platform supports simple and compound interest calculations, installment-based interest estimation, daily/weekly/monthly repayment equivalents, and effective annual rate (EAR) calculations.
+
+It also provides an explainable, rule-based loan risk score out of 100 to help users identify potentially risky borrowing conditions.
+
+> **Educational Disclaimer:** KhataShield provides financial awareness insights for educational and personal record-keeping purposes. Its risk scores are not legally certified credit ratings, formal credit bureau scores, or professional lending assessments.
+
+---
+
+## 2. Problem Statement
+
+Many small shopkeepers and daily-wage workers borrow money from informal lenders without having clear visibility into:
+
+- The difference between a nominal stated interest rate and the effective annual rate (EAR).
+- Hidden charges, upfront deductions, and additional fees.
+- Financial pressure caused by rigid daily or weekly repayment schedules.
+- The actual outstanding balance after partial repayments.
+- Risks arising from unclear or verbal repayment agreements.
+
+KhataShield addresses these challenges by converting loan information into understandable calculations, repayment records, financial insights, and risk indicators backed by persistent MongoDB Atlas storage.
+
+---
+
+## 3. Core Features
+
+### 3.1 User Authentication and Security
+
+- User registration and login.
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected routes and user-specific data access.
+- Cross-user resource access prevention.
+
+### 3.2 Financial Dashboard
+
+- Total amount borrowed.
+- Outstanding loan balance.
+- Total interest.
+- Active loans.
+- Financial Health Score.
+- Interactive Chart.js visualizations.
+- Loan repayment trends.
+- Borrowed versus outstanding amount.
+- Loan risk distribution.
+- Monthly repayment analysis.
+- High-risk alerts and upcoming repayment information.
+
+### 3.3 Loan Management
+
+- Create, view, edit, and delete loan records.
+- Search and filter loans.
+- Filter by status, risk category, and repayment frequency.
+- Sort and paginate loan records.
+- Individual loan details and analysis.
+
+### 3.4 Loan Interest Calculator
+
+- Simple interest calculation.
+- Compound interest calculation.
+- Flat interest calculation.
+- Installment-inferred interest calculation.
+- Daily, weekly, and monthly repayment equivalents.
+- Nominal versus effective annual rate calculations.
+- Additional borrowing charges in borrowing-cost calculations.
+- Explicit calculation assumptions.
+
+### 3.5 Loan Risk Assessment
+
+- Explainable rule-based risk assessment.
+- Risk score from 0–100.
+- Four risk categories: Low, Moderate, High, and Critical.
+- Risk breakdown across five factors.
+- Warnings, explanations, and recommendations.
+
+### 3.6 Repayment Management
+
+- Record full and partial repayments.
+- Maintain repayment history.
+- Track paid amount and outstanding balance.
+- Calculate repayment progress.
+- Track payment date and payment method.
+- Optional transaction reference and notes.
+- Prevent duplicate transaction references.
+- Prevent overpayments.
+- Update loan completion status after full repayment.
+
+### 3.7 Financial Health and Debt-Free Planning
+
+- Financial Health Score.
+- Debt-to-Income (DTI) analysis.
+- Monthly income and expense profile.
+- Outstanding debt overview.
+- Financial recommendations.
+- Debt Avalanche and Debt Snowball strategies.
+- Estimated debt-free timelines.
+- Non-mutating debt payoff simulations.
+
+### 3.8 Analytics and Forecasting
+
+- Date-range-based analytics.
+- Borrowing trends.
+- Repayment trends.
+- Loan comparison.
+- Financial insights.
+- Deterministic repayment forecasts.
+- Comparison of current repayment plans against additional monthly payments.
+
+### 3.9 Notifications and Smart Alerts
+
+- In-app notifications.
+- Upcoming repayment alerts.
+- Overdue repayment alerts.
+- Notification priority and categories.
+- Read and unread notification management.
+- Notification preferences.
+- Duplicate notification prevention.
+- Scheduled background checks.
+
+### 3.10 PDF and Excel Reports
+
+- Individual loan statement PDF.
+- Repayment history PDF.
+- Financial health PDF.
+- Analytics PDF.
+- Complete financial report PDF.
+- Four-sheet Excel financial workbook.
+- Report history management.
+- Spreadsheet formula-injection protection.
+
+### 3.11 Responsive User Interface
+
+- Dark navy and teal FinTech design.
+- Responsive desktop, tablet, and mobile layouts.
+- Collapsible sidebar navigation.
+- Interactive charts and financial summaries.
+- Consistent interface components.
+
+---
+
+## 4. Technologies Used
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite, React Router DOM |
+| UI and Styling | HTML5, CSS3, CSS Design Tokens, Lucide React |
+| API Communication | Axios |
+| Data Visualization | Chart.js, react-chartjs-2 |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| Authentication | JWT, bcryptjs |
+| Security | Helmet, CORS, express-rate-limit, input sanitization |
+| Scheduling | node-cron |
+| Reports | PDF and Excel generation libraries |
+| Backend Testing | Jest, Supertest |
+| Frontend Testing | Vitest, React Testing Library, jsdom |
+| Deployment | Vercel, Render, MongoDB Atlas |
+| AI Development Assistant | Code0 VS Code Extension |
+
+---
+
+## 5. System Architecture
+
+KhataShield follows a decoupled client-server REST API architecture.
+
+### Frontend – React
+
+The React single-page application handles:
+
+- User interface and navigation.
+- Authentication context and protected pages.
+- Form handling and validation.
+- Financial dashboards and charts.
+- API communication through Axios.
+- Displaying loan analysis, repayments, notifications, and reports.
+
+### Backend – Node.js and Express
+
+The backend handles:
+
+- REST API routing.
+- Authentication and authorization.
+- Request validation and sanitization.
+- Loan and repayment operations.
+- Financial calculations.
+- Risk assessment.
+- Analytics and forecasting.
+- Notification processing.
+- PDF and Excel report generation.
+
+### Database – MongoDB Atlas
+
+MongoDB Atlas stores application records using Mongoose models.
+
+User-specific records are associated with authenticated users. Protected operations use ownership checks to prevent users from accessing another user's financial information.
+
+### Application Flow
+
+```text
+                  USER
+                    |
+                    v
+             REACT FRONTEND
+                    |
+                    v
+             AXIOS API REQUEST
+                    |
+                    v
+             EXPRESS REST API
+                    |
+                    v
+               MIDDLEWARE
+                    |
+                    v
+                 ROUTES
+                    |
+                    v
+               VALIDATION
+                    |
+                    v
+              CONTROLLERS
+                    |
+                    v
+                SERVICES
+                    |
+                    v
+             MONGOOSE MODELS
+                    |
+                    v
+              MONGODB ATLAS
+                    |
+                    v
+             JSON API RESPONSE
+                    |
+                    v
+             REACT FRONTEND
+                    |
+                    v
+               USER INTERFACE
+```
+
+---
+
+## 6. Folder Structure
+
+```text
+KhataShield/
+│
+├── client/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   └── charts/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   ├── tests/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── scripts/
+│   ├── services/
+│   ├── tests/
+│   ├── utils/
+│   ├── validators/
+│   ├── .env.example
+│   ├── app.js
+│   ├── jest.config.js
+│   ├── package.json
+│   └── server.js
+│
+├── screenshots/
+│   ├── 01-landing-page.png
+│   ├── 02-dashboard.png
+│   ├── 03-loan-analysis.png
+│   └── 04-repayments.png
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 7. Database Configuration
+
+KhataShield uses MongoDB Atlas as its cloud database.
+
+### Main Database Models
+
+| Model | Purpose |
+|---|---|
+| User | Stores user account and financial profile information |
+| Loan | Stores individual loan records and borrowing details |
+| Repayment | Stores full and partial repayment transactions |
+| Notification | Stores user-specific notifications and preferences |
+| ReportHistory | Stores report generation metadata |
+
+### Database Relationships
+
+- A user can have multiple loan records.
+- A loan can have multiple repayment records.
+- Repayment records are associated with the relevant user and loan.
+- Notifications belong to individual users.
+- Report history is maintained separately for each user.
+
+### MongoDB Setup
+
+1. Create a MongoDB Atlas account.
+2. Create a cluster and database user.
+3. Configure Network Access for your development environment.
+4. Copy the MongoDB connection string.
+5. Add it to `server/.env` as `MONGODB_URI`.
+
+Example connection string:
+
+```env
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/khatashield
+```
+
+Never publish your actual database credentials.
+
+---
+
+## 8. Installation Instructions
+
+### Prerequisites
+
+Install the following:
+
+- Node.js and npm.
+- MongoDB Atlas account.
+- Git.
+- Visual Studio Code or another code editor.
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/vashumithavijay-code/KhataShield.git
+
+cd KhataShield
+```
+
+### Install Backend Dependencies
+
+```bash
+cd server
+npm install
+```
+
+### Install Frontend Dependencies
+
+Open another terminal in the project root:
+
+```bash
+cd client
+npm install
+```
+
+---
+
+## 9. Environment Variables
+
+Create a `.env` file inside the `server/` directory using `server/.env.example` as a reference.
+
+### Backend Environment Variables
+
+| Variable | Description | Example |
+|---|---|---|
+| PORT | Express server port | 5000 |
+| NODE_ENV | Application environment | development |
+| MONGODB_URI | MongoDB Atlas connection string | Your MongoDB URI |
+| JWT_SECRET | Secret used to sign JWT tokens | Long random secret |
+| JWT_EXPIRES_IN | JWT expiration duration | 7d |
+| CLIENT_URL | Allowed frontend origin | http://localhost:5173 |
+| AUTH_RATE_LIMIT_WINDOW_MS | Authentication rate-limit window | 900000 |
+| AUTH_RATE_LIMIT_MAX | Maximum authentication requests | 20 |
+| NOTIFICATION_CRON | Notification scheduler interval | */30 * * * * |
+| NOTIFICATION_TZ | Notification timezone | Asia/Kolkata |
+| LOG_REQUESTS | Enable safe request logging | true |
+
+Example:
+
+```env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+AUTH_RATE_LIMIT_WINDOW_MS=900000
+AUTH_RATE_LIMIT_MAX=20
+NOTIFICATION_CRON=*/30 * * * *
+NOTIFICATION_TZ=Asia/Kolkata
+LOG_REQUESTS=true
+```
+
+### Frontend Environment Variables
+
+Create `client/.env` from `client/.env.example` if required.
+
+```env
+VITE_API_BASE_URL=http://localhost:5000/api
+```
+
+### Production Configuration
+
+For deployment:
+
+- Set `NODE_ENV=production`.
+- Use a strong, randomly generated JWT secret.
+- Configure the exact HTTPS frontend origin in `CLIENT_URL`.
+- Keep `.env` files out of Git.
+- Use HTTPS for frontend and backend communication.
+- Restrict MongoDB Atlas network access appropriately.
+
+**Important:** Never upload `.env` files, passwords, JWT secrets, or database credentials to GitHub.
+
+---
+
+## 10. Running the Backend
+
+Open a terminal in the project directory.
+
+```bash
+cd server
+npm run dev
+```
+
+The backend runs locally at:
+
+```text
+http://localhost:5000
+```
+
+Health check:
+
+```text
+GET http://localhost:5000/api/health
+```
+
+---
+
+## 11. Running the Frontend
+
+Open another terminal.
+
+```bash
+cd client
+npm run dev
+```
+
+The frontend runs locally at:
+
+```text
+http://localhost:5173
+```
+
+During local development, Vite proxies `/api` requests to the backend.
+
+---
+
+## 12. Security Architecture
+
+KhataShield implements several application security measures.
+
+### Password Security
+
+- Passwords are hashed using bcryptjs.
+- Password fields are excluded from default Mongoose query results.
+- Passwords are not returned in normal user profile responses.
+
+### JWT Authentication
+
+- JWT-based authentication.
+- Explicit HS256 algorithm verification.
+- Token expiration enforcement.
+- ObjectId validation for authenticated user identity.
+- Protected API routes.
+
+### Authorization and Data Isolation
+
+- User-specific database queries.
+- Ownership checks before accessing protected resources.
+- Cross-user access attempts are rejected.
+- Protected loan, repayment, notification, and report operations.
+
+### Input Validation and Sanitization
+
+- Request validation.
+- MongoDB operator sanitization.
+- Protection against prototype-pollution keys.
+- Validation of repayment amounts and financial profile inputs.
+- Spreadsheet formula-injection protection.
+
+### HTTP Security
+
+- Helmet security headers.
+- `x-powered-by` disabled.
+- Explicit CORS origin allowlist.
+- Authentication rate limiting.
+- JSON and URL-encoded request body limits.
+
+### Error Handling
+
+- Centralized error handling.
+- Safe production error responses.
+- No internal stack traces in normal production error responses.
+- Safe request logging without logging sensitive request bodies or tokens.
+
+### Known Security Considerations
+
+- JWT authentication is stateless; logout does not provide server-side token revocation.
+- Access tokens stored in browser localStorage require careful protection against cross-site scripting.
+- Authentication rate limiting is applied to login and registration endpoints; broader API rate limiting could be considered as a future improvement.
+
+---
+
+## 13. API Documentation
+
+Protected endpoints require the following authorization header:
+
+```http
+Authorization: Bearer <your_jwt_token>
+```
+
+### 13.1 Authentication API
+
+Base route: `/api/auth`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/register` | Register a new user |
+| POST | `/login` | Authenticate a user |
+| GET | `/me` | Retrieve authenticated user profile |
+| POST | `/logout` | Logout acknowledgement |
+
+### 13.2 Loan Management API
+
+Base route: `/api/loans`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/` | Create a loan |
+| GET | `/` | Retrieve user's loans |
+| GET | `/:id` | Retrieve an individual loan |
+| PUT | `/:id` | Update a loan |
+| DELETE | `/:id` | Delete a loan |
+
+Supported listing parameters include search, status, risk category, repayment frequency, sorting, page, and limit.
+
+### 13.3 Loan Analysis API
+
+Base route: `/api/analysis`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/dashboard` | Retrieve dashboard analytics |
+| GET | `/loan/:id` | Retrieve individual loan analysis |
+| POST | `/calculate` | Preview loan calculations |
+
+### 13.4 Repayment API
+
+Base routes: `/api/loans/:loanId/repayments` and `/api/repayments`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/loans/:loanId/repayments` | Record a repayment |
+| GET | `/api/loans/:loanId/repayments` | Retrieve loan repayment history |
+| GET | `/api/repayments` | Retrieve repayment overview |
+| DELETE | `/api/repayments/:id` | Delete a repayment record |
+
+### 13.5 Financial Health API
+
+Base route: `/api/financial-health`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/overview` | Financial overview |
+| GET | `/score` | Financial Health Score |
+| PUT | `/profile` | Update financial profile |
+| GET | `/recommendations` | Retrieve financial recommendations |
+| POST | `/debt-plan` | Simulate debt payoff strategies |
+
+### 13.6 Analytics API
+
+Base route: `/api/analytics`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/overview` | Analytics summary |
+| GET | `/borrowing-trends` | Borrowing trends |
+| GET | `/repayment-trends` | Repayment trends |
+| GET | `/loan-comparison` | Compare loans |
+| GET | `/forecast` | Financial forecast |
+| GET | `/insights` | Portfolio insights |
+
+Supported date ranges include `30d`, `3m`, `6m`, `12m`, and `all`, depending on the endpoint.
+
+### 13.7 Notifications API
+
+Base route: `/api/notifications`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Retrieve notifications |
+| GET | `/unread-count` | Retrieve unread count |
+| POST | `/sync` | Synchronize notification candidates |
+| PATCH | `/:id/read` | Mark a notification as read |
+| PATCH | `/read-all` | Mark all notifications as read |
+| DELETE | `/:id` | Delete a notification |
+| DELETE | `/read` | Clear read notifications |
+| GET | `/preferences` | Retrieve notification preferences |
+| PUT | `/preferences` | Update notification preferences |
+
+### 13.8 PDF and Excel Reports API
+
+Base route: `/api/reports`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/loans/:loanId/pdf` | Individual loan statement |
+| GET | `/repayments/pdf` | Repayment history PDF |
+| GET | `/financial-health/pdf` | Financial health report |
+| GET | `/analytics/pdf` | Analytics report |
+| GET | `/complete/pdf` | Complete financial PDF |
+| GET | `/complete/excel` | Complete Excel workbook |
+| GET | `/history` | Retrieve report history |
+| DELETE | `/history/:id` | Delete report history entry |
+
+---
+
+## 14. Screenshots
+
+### 1. Landing Page
+
+![KhataShield Landing Page](screenshots/01-landing-page.png)
+
+### 2. Financial Dashboard
+
+![KhataShield Financial Dashboard](screenshots/02-dashboard.png)
+
+### 3. Loan Analysis
+
+![KhataShield Loan Analysis](screenshots/03-loan-analysis.png)
+
+### 4. Repayment Management
+
+![KhataShield Repayment Management](screenshots/04-repayments.png)
+
+---
+
+## 15. Testing and Quality Assurance
+
+KhataShield has backend and frontend automated test suites.
+
+### 15.1 Backend Testing
+
+**Frameworks:** Jest and Supertest
+
+**Test directory:** `server/tests/`
+
+The backend contains nine test files covering authentication, loan management, repayments, analytics, financial calculations, financial health, notifications, reports, and security.
+
+| Test File | Main Coverage |
+|---|---|
+| `auth.test.js` | Registration, login, JWT authentication, duplicate email, password validation |
+| `loans.test.js` | Loan CRUD, search, pagination, analysis endpoints, user isolation |
+| `repayments.test.js` | Repayment calculations, partial/full payments, overpayment, duplicate references |
+| `analytics.test.js` | Analytics calculations, trends, forecasts, insights |
+| `calculatorAndRisk.test.js` | Interest calculations, EAR, risk scoring and recommendations |
+| `financialHealth.test.js` | DTI, financial health scoring, avalanche and snowball planning |
+| `notifications.test.js` | Notification generation, preferences, read/unread operations, duplicate prevention |
+| `reports.test.js` | PDF and Excel generation, formula-injection protection, report history |
+| `security.test.js` | JWT rejection, NoSQL injection, rate limiting, Helmet headers, safe errors |
+
+**Backend test results:**
+
+- 9 test suites passed.
+- 76 tests passed.
+
+Run backend tests:
+
+```bash
+cd server
+npm test
+```
+
+**Database note:** The backend tests connect to MongoDB Atlas using the configured environment variables. A dedicated test database is recommended to prevent test data from mixing with real application data.
+
+### 15.2 Frontend Testing
+
+**Frameworks:** Vitest, React Testing Library, and jsdom
+
+**Test directory:** `client/src/tests/`
+
+| Test File | Main Coverage |
+|---|---|
+| `formatters.test.js` | Currency, percentage, frequency, and risk formatting |
+| `dashboardInsights.test.js` | Dashboard calculations, outstanding balance, alerts, and insights |
+| `analytics.test.jsx` | Analytics rendering, chart data, filters, and error states |
+| `repayments.test.jsx` | Repayment form validation and partial payment submission |
+| `reports.test.jsx` | Report page, PDF/Excel downloads, and error states |
+| `financialHealth.test.jsx` | Financial health page, validation, and debt payoff strategies |
+| `notifications.test.jsx` | Notification bell, unread count, preferences, and notification actions |
+
+**Frontend test results:**
+
+- 7 test files passed.
+- 16 tests passed.
+
+Run frontend tests:
+
+```bash
+cd client
+npm test
+```
+
+### 15.3 Production Build
+
+The frontend production build was successfully verified.
+
+Run:
+
+```bash
+cd client
+npm run build
+```
+
+Vite generates the production frontend files in the `client/dist/` directory.
+
+The backend uses Node.js directly and does not require a separate compilation step.
+
+### 15.4 Dependency Security Audit
+
+Dependency audit command:
+
+```bash
+cd server
+npm audit --omit=dev
+```
+
+The production dependency audit identified five moderate vulnerabilities in a legacy `glob` dependency chain associated with ExcelJS/archiver-utils.
+
+No high or critical production dependency findings were identified in that audit.
+
+These findings should be reviewed when updating the affected dependencies. Avoid applying force-based upgrades without checking compatibility.
+
+---
+
+## 16. Known Limitations
+
+- The Settings sidebar module is currently a prepared preview route.
+- Notifications are in-app only; external SMS and email provider integrations are not implemented.
+- Installment schedules allocate recorded repayments chronologically (FIFO).
+- Custom irregular step-up repayment schedules are not currently supported.
+- Financial Health and loan risk scores are educational indicators based on deterministic rules and user-provided financial information.
+- JWT logout is stateless and does not provide server-side token revocation.
+- Automated concurrency and token-expiration edge-case testing can be expanded.
+- Backend tests currently depend on MongoDB Atlas connectivity rather than an isolated in-memory database.
+
+---
+
+## 17. Future Enhancements
+
+Potential improvements include:
+
+- SMS, email, and WhatsApp repayment reminders.
+- Regional language support, including Tamil, Hindi, Telugu, and Marathi.
+- Loan document and repayment receipt uploads.
+- Custom repayment schedules for irregular income.
+- Enhanced account session management and token revocation.
+- More comprehensive concurrency and performance testing.
+- Dedicated test database configuration.
+- Automated CI/CD testing and deployment workflows.
+- Additional accessibility and usability improvements.
+
+---
+
+## 18. Code0 AI Development Experience
+
+Code0 was used through the Visual Studio Code extension as an AI-assisted code review and project analysis tool.
+
+After completing the core KhataShield implementation, I used Code0 to review the existing codebase, understand the architecture, examine backend and database implementation, assess security practices, and evaluate automated testing.
+
+The five activities below were conducted as read-only reviews. Code0 was used to explain and inspect existing implementation rather than to claim that it generated the project's features.
+
+### Activity 1: MERN Architecture Analysis
+
+**Development Task:**  
+Understand the overall architecture and communication flow of the completed KhataShield MERN application.
+
+**How Code0 Assisted:**
+
+- Reviewed the React frontend and Express backend structure.
+- Explained the communication between React, Axios, Express, and MongoDB Atlas.
+- Identified the responsibilities of routes, controllers, middleware, services, and models.
+- Explained JWT authentication and user-specific data relationships.
+
+**What I Independently Verified:**
+
+- Inspected the project folder structure in Visual Studio Code.
+- Reviewed the frontend and backend configuration files.
+- Compared the architectural explanation with the actual project implementation.
+
+**Final Outcome:**  
+Developed a clearer understanding of the application's MERN architecture, request flow, and module responsibilities.
+
+### Activity 2: Backend API Review
+
+**Development Task:**  
+Review the existing backend API implementation and understand its request-handling process.
+
+**How Code0 Assisted:**
+
+- Analysed backend routes, controllers, middleware, and models.
+- Explained authentication and authorization middleware.
+- Reviewed loan CRUD and repayment API workflows.
+- Identified potential improvements in validation, error handling, and API organization.
+
+**What I Independently Verified:**
+
+- Inspected the actual backend source files.
+- Reviewed route and controller responsibilities.
+- Compared Code0's observations with the existing API implementation and test coverage.
+
+**Final Outcome:**  
+Improved my understanding of REST API design, middleware execution, protected routes, and backend request handling.
+
+### Activity 3: MongoDB Database Review
+
+**Development Task:**  
+Understand the database schema, model relationships, and data management approach.
+
+**How Code0 Assisted:**
+
+- Reviewed the User, Loan, Repayment, Notification, and ReportHistory models.
+- Explained schema validation, references, and timestamps.
+- Analysed user-specific data ownership.
+- Identified potential database performance and consistency improvements.
+
+**What I Independently Verified:**
+
+- Inspected the existing Mongoose model files.
+- Checked model references and validation rules.
+- Compared the database relationships with the application's actual features.
+
+**Final Outcome:**  
+Gained a better understanding of MongoDB document relationships, schema design, and user-specific data management.
+
+### Activity 4: Security Review
+
+**Development Task:**  
+Evaluate the application's existing authentication, authorization, input validation, and security practices.
+
+**How Code0 Assisted:**
+
+- Reviewed JWT verification and password hashing.
+- Examined ownership checks and user data isolation.
+- Analysed input sanitization and NoSQL injection protection.
+- Reviewed CORS, Helmet, rate limiting, environment configuration, and error handling.
+- Identified security considerations and potential improvements.
+
+**What I Independently Verified:**
+
+- Inspected authentication and security-related source files.
+- Reviewed the existing security test implementation.
+- Compared identified issues with the application's configured security measures.
+
+**Final Outcome:**  
+Developed a better understanding of practical web application security, common risks, and areas requiring further improvement.
+
+### Activity 5: Testing and Quality Review
+
+**Development Task:**  
+Evaluate the automated backend and frontend testing implementation and identify missing test scenarios.
+
+**How Code0 Assisted:**
+
+- Analysed the Jest and Supertest backend test suite.
+- Reviewed the Vitest and React Testing Library frontend test suite.
+- Identified authentication, authorization, loan CRUD, repayment, validation, and security coverage.
+- Suggested additional tests for concurrency, token expiration, and error-handling edge cases.
+- Reviewed production build and test execution instructions.
+
+**What I Independently Verified:**
+
+- Reviewed the actual test files and test names.
+- Checked the existing backend and frontend test results.
+- Verified the frontend production build.
+- Distinguished existing test coverage from Code0's suggested additional scenarios.
+
+**Final Outcome:**  
+Confirmed the breadth of existing automated test coverage and identified opportunities to improve application reliability and testing quality.
+
+### Overall Code0 Experience
+
+Using Code0 helped me understand my existing implementation more deeply, review different application layers, identify potential improvements, and interpret automated testing results.
+
+The activities improved my ability to analyse a full-stack application, verify implementation details independently, and use AI-assisted development tools responsibly.
+
+---
+
+## 19. Deployment Information
+
+KhataShield is deployed using the following services:
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+
+### Live Links
+
+**Live Application:**  
+https://khata-shield.vercel.app
+
+**GitHub Repository:**  
+https://github.com/vashumithavijay-code/KhataShield
+
+**Backend Health Check:**  
+https://khata-shield-api.onrender.com/api/health
+
+---
+
+## 20. Conclusion
+
+KhataShield demonstrates how full-stack web development can be applied to a real-world financial awareness problem.
+
+By combining loan calculations, explainable risk assessment, repayment tracking, financial health analysis, notifications, and downloadable reports, the application provides users with a structured way to understand and manage borrowing information.
+
+Developing this project helped me gain practical experience with the MERN stack, REST API development, MongoDB database management, authentication, application security, automated testing, deployment, and AI-assisted code review.
+
+---
+
+**Developed as a FinTech financial awareness project.**
+
+*KhataShield – Know Your Loan Before It Owns You.*
